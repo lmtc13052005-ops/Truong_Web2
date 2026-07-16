@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    /* Modern soft gradient background */
+    background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+    @apply text-gray-800 font-sans antialiased overflow-hidden selection:bg-red-400 selection:text-white h-screen w-full;
+  }
+  
+  #root {
+    @apply w-full h-full flex;
+  }
+  
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  
+  .custom-scrollbar::-webkit-scrollbar { width: 8px; height: 8px; }
+  .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+  .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+}
+
+@layer utilities {
+  .modal-overlay {
+      background-color: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(12px);
+  }
+
+  .input-focus:focus-within {
+      box-shadow: 0 4px 12px rgba(248, 113, 113, 0.15);
+      border-color: #f87171;
+  }
+
+  .admin-login-bg {
+      background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+  }
+
+  /* Hide scrollbar completely but allow scrolling */
+  .no-scrollbar::-webkit-scrollbar {
+      display: none;
+  }
+  .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+  }
+}

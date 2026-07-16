@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore - Đột phá công nghệ</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        tech: {
+                            dark: '#0f172a', // Slate 900
+                            primary: '#3b82f6', // Blue 500
+                            accent: '#8b5cf6', // Violet 500
+                            success: '#10b981', // Emerald 500
+                            warning: '#f59e0b', // Amber 500
+                            danger: '#ef4444', // Red 500
+                            bg: '#f8fafc' // Slate 50
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Color Block / Neo-Brutalism Shadows */
+        .block-shadow {
+            box-shadow: 6px 6px 0px 0px #0f172a;
+            transition: all 0.2s ease-in-out;
+            border: 2px solid #0f172a;
+        }
+        .block-shadow:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 8px 8px 0px 0px #0f172a;
+        }
+        
+        .block-shadow-primary {
+            box-shadow: 6px 6px 0px 0px #3b82f6;
+            border: 2px solid #3b82f6;
+        }
+        
+        .block-shadow-sm {
+            box-shadow: 4px 4px 0px 0px #0f172a;
+            border: 2px solid #0f172a;
+            transition: all 0.2s ease-in-out;
+        }
+        .block-shadow-sm:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px 0px #0f172a;
+        }
+        
+        /* Text selection color */
+        ::selection {
+            background-color: #3b82f6;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-tech-bg text-tech-dark font-sans antialiased overflow-x-hidden">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="bg-white border-b-2 border-tech-dark sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="flex items-center gap-2">
+                        <div class="w-10 h-10 bg-tech-primary block-shadow-sm flex items-center justify-center rounded-lg text-white">
+                            <i class="fa-solid fa-bolt text-xl"></i>
+                        </div>
+                        <span class="font-black text-2xl tracking-tight uppercase">Tech<span class="text-tech-primary">Store</span></span>
+                    </a>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#" class="text-tech-dark font-bold hover:text-tech-primary transition-colors border-b-4 border-tech-primary py-2">Trang chủ</a>
+                    <a href="#" class="text-gray-600 font-semibold hover:text-tech-dark transition-colors py-2">Sản phẩm</a>
+                    <a href="#" class="text-gray-600 font-semibold hover:text-tech-dark transition-colors py-2">Tin tức</a>
+                    <a href="#" class="text-gray-600 font-semibold hover:text-tech-dark transition-colors py-2">Khuyến mãi</a>
+                </nav>
+
+                <!-- Actions (Search, Cart, User) -->
+                <div class="hidden md:flex items-center space-x-5">
+                    <div class="relative group">
+                        <input type="text" placeholder="Tìm kiếm..." class="pl-10 pr-4 py-2 border-2 border-tech-dark rounded-full focus:outline-none focus:ring-2 focus:ring-tech-primary focus:border-transparent transition-all w-48 focus:w-64">
+                        <i class="fa-solid fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500"></i>
+                    </div>
+                    
+                    <a href="#" class="relative p-2 text-tech-dark hover:text-tech-primary transition-colors">
+                        <i class="fa-solid fa-cart-shopping text-xl"></i>
+                        <span class="absolute top-0 right-0 inline-flex items-center justify-center px-1.5 py-0.5 text-xs font-bold leading-none text-white bg-tech-danger rounded-full block-shadow-sm border-none -translate-y-1/2 translate-x-1/2">3</span>
+                    </a>
+
+                    <a href="#" class="bg-tech-primary text-white px-5 py-2.5 rounded-lg font-bold block-shadow-sm hover:bg-blue-600 active:translate-y-1 active:translate-x-1 active:shadow-none transition-all">
+                        Đăng nhập
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button class="text-tech-dark hover:text-tech-primary focus:outline-none p-2">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO BANNER ==================== -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-16">
+        <div class="bg-tech-primary rounded-3xl block-shadow overflow-hidden relative">
+            
+            <!-- Decorative background elements -->
+            <div class="absolute top-0 right-0 -mt-20 -mr-20 w-80 h-80 bg-white opacity-10 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 left-0 -mb-20 -ml-20 w-64 h-64 bg-tech-accent opacity-20 rounded-full blur-2xl"></div>
+
+            <div class="relative z-10 flex flex-col-reverse lg:flex-row items-center">
+                <!-- Text Content -->
+                <div class="p-8 lg:p-16 lg:w-1/2 text-white">
+                    <div class="inline-block px-3 py-1 bg-tech-warning text-tech-dark font-bold text-sm rounded-full mb-6 block-shadow-sm border-none">
+                        🔥 Siêu Sale Mùa Hè 2026
+                    </div>
+                    <h1 class="text-4xl lg:text-6xl font-black leading-tight mb-6 uppercase">
+                        Đột phá <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-tech-warning" style="-webkit-text-stroke: 1px #0f172a;">Công Nghệ</span>
+                    </h1>
+                    <p class="text-lg text-blue-100 mb-8 font-medium max-w-md">
+                        Khám phá thế hệ thiết bị thông minh mới nhất. Hiệu năng đỉnh cao, thiết kế dẫn đầu xu hướng.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#" class="bg-white text-tech-dark px-8 py-3.5 rounded-xl font-bold text-lg block-shadow-sm hover:bg-gray-100 active:translate-y-1 active:translate-x-1 active:shadow-none transition-all flex items-center">
+                            Mua ngay <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </a>
+                        <a href="#" class="bg-tech-dark text-white px-8 py-3.5 rounded-xl font-bold text-lg block-shadow-sm hover:bg-gray-800 active:translate-y-1 active:translate-x-1 active:shadow-none transition-all border-none">
+                            Xem chi tiết
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Image Banner -->
+                <div class="w-full lg:w-1/2 p-8 lg:p-0 flex justify-center lg:justify-end">
+                    <img src="https://placehold.co/600x500/ffffff/3b82f6?text=Hero+Product+Image\n(Transparent+PNG)" alt="Banner Product" class="w-full max-w-md lg:max-w-none lg:-mr-10 lg:-mb-10 object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-500">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CATEGORIES (COLOR BLOCKS) ==================== -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <h2 class="text-3xl font-black mb-8 border-l-8 border-tech-primary pl-4 uppercase">Danh mục nổi bật</h2>
+        
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Category 1: Mobile -->
+            <a href="#" class="bg-tech-primary rounded-2xl p-6 text-white block-shadow group relative overflow-hidden flex flex-col justify-between h-48">
+                <div class="relative z-10">
+                    <h3 class="text-xl font-bold mb-1 group-hover:underline">Điện thoại</h3>
+                    <p class="text-blue-100 text-sm font-medium">120+ Sản phẩm</p>
+                </div>
+                <i class="fa-solid fa-mobile-screen absolute -bottom-4 -right-4 text-7xl text-white opacity-20 group-hover:scale-110 transition-transform duration-300"></i>
+                <div class="absolute top-4 right-4 bg-white text-tech-primary w-8 h-8 rounded-full flex items-center justify-center font-bold shadow-sm group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">
+                    <i class="fa-solid fa-arrow-right -rotate-45"></i>
+                </div>
+            </a>
+
+            <!-- Category 2: Laptop -->
+            <a href="#" class="bg-tech-accent rounded-2xl p-6 text-white block-shadow group relative overflow-hidden flex flex-col justify-between h-48">
+                <div class="relative z-10">
+                    <h3 class="text-xl font-bold mb-1 group-hover:underline">Laptop & PC</h3>
+                    <p class="text-purple-200 text-sm font-medium">85+ Sản phẩm</p>
+                </div>
+                <i class="fa-solid fa-laptop absolute -bottom-4 -right-4 text-7xl text-white opacity-20 group-hover:scale-110 transition-transform duration-300"></i>
+                <div class="absolute top-4 right-4 bg-white text-tech-accent w-8 h-8 rounded-full flex items-center justify-center font-bold shadow-sm group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">
+                    <i class="fa-solid fa-arrow-right -rotate-45"></i>
+                </div>
+            </a>
+
+            <!-- Category 3: Accessories -->
+            <a href="#" class="bg-tech-success rounded-2xl p-6 text-white block-shadow group relative overflow-hidden flex flex-col justify-between h-48">
+                <div class="relative z-10">
+                    <h3 class="text-xl font-bold mb-1 group-hover:underline">Phụ kiện</h3>
+                    <p class="text-emerald-100 text-sm font-medium">300+ Sản phẩm</p>
+                </div>
+                <i class="fa-solid fa-headphones absolute -bottom-4 -right-4 text-7xl text-white opacity-20 group-hover:scale-110 transition-transform duration-300"></i>
+                <div class="absolute top-4 right-4 bg-white text-tech-success w-8 h-8 rounded-full flex items-center justify-center font-bold shadow-sm group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">
+                    <i class="fa-solid fa-arrow-right -rotate-45"></i>
+                </div>
+            </a>
+
+            <!-- Category 4: Smartwatch -->
+            <a href="#" class="bg-tech-warning rounded-2xl p-6 text-tech-dark block-shadow group relative overflow-hidden flex flex-col justify-between h-48 border-tech-dark">
+                <div class="relative z-10">
+                    <h3 class="text-xl font-bold mb-1 group-hover:underline">Smartwatch</h3>
+                    <p class="text-gray-800 text-sm font-medium">45+ Sản phẩm</p>
+                </div>
+                <i class="fa-regular fa-clock absolute -bottom-4 -right-4 text-7xl text-tech-dark opacity-10 group-hover:scale-110 transition-transform duration-300"></i>
+                <div class="absolute top-4 right-4 bg-tech-dark text-white w-8 h-8 rounded-full flex items-center justify-center font-bold shadow-sm group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform border-none">
+                    <i class="fa-solid fa-arrow-right -rotate-45"></i>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- ==================== TRENDING PRODUCTS (CÁC TRANG KHÁC) ==================== -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="flex justify-between items-end mb-8 border-b-2 border-gray-200 pb-4">
+            <h2 class="text-3xl font-black uppercase text-tech-dark">Sản phẩm bán chạy</h2>
+            <a href="#" class="text-tech-primary font-bold hover:underline hidden sm:block">Xem tất cả <i class="fa-solid fa-arrow-right ml-1"></i></a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            
+            <!-- Product 1 -->
+            <div class="bg-white rounded-2xl block-shadow-sm flex flex-col group h-full">
+                <div class="relative p-6 border-b-2 border-tech-dark flex justify-center bg-gray-50 rounded-t-2xl overflow-hidden h-56">
+                    <!-- Badge -->
+                    <span class="absolute top-4 left-4 bg-tech-danger text-white text-xs font-bold px-3 py-1 rounded-full border-2 border-tech-dark block-shadow-sm z-10">
+                        -15%
+                    </span>
+                    <img src="https://placehold.co/300x300/ffffff/333333?text=iPhone+15" alt="Product" class="object-contain h-full group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="p-5 flex-1 flex flex-col">
+                    <div class="text-xs text-gray-500 font-bold uppercase mb-1 tracking-wider">Apple</div>
+                    <a href="#" class="text-lg font-bold text-tech-dark leading-tight mb-2 hover:text-tech-primary">iPhone 15 Pro Max 256GB Titanium</a>
+                    
+                    <!-- Color options -->
+                    <div class="flex gap-2 mb-4 mt-auto pt-4">
+                        <div class="w-5 h-5 rounded-full bg-gray-300 border-2 border-gray-400 cursor-pointer"></div>
+                        <div class="w-5 h-5 rounded-full bg-gray-800 border-2 border-gray-400 cursor-pointer"></div>
+                        <div class="w-5 h-5 rounded-full bg-blue-200 border-2 border-gray-400 cursor-pointer"></div>
+                    </div>
+
+                    <div class="flex justify-between items-center mt-auto">
+                        <div>
+                            <p class="text-tech-danger font-black text-xl">29.990.000₫</p>
+                            <p class="text-gray-400 text-sm line-through font-semibold">34.990.000₫</p>
+                        </div>
+                        <button class="bg-tech-dark text-white w-12 h-12 rounded-xl flex items-center justify-center block-shadow-sm hover:bg-tech-primary hover:text-white transition-colors active:translate-y-1 active:translate-x-1 active:shadow-none border-none">
+                            <i class="fa-solid fa-cart-plus text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="bg-white rounded-2xl block-shadow-sm flex flex-col group h-full">
+                <div class="relative p-6 border-b-2 border-tech-dark flex justify-center bg-gray-50 rounded-t-2xl overflow-hidden h-56">
+                    <img src="https://placehold.co/300x300/ffffff/333333?text=MacBook+Pro" alt="Product" class="object-contain h-full group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="p-5 flex-1 flex flex-col">
+                    <div class="text-xs text-gray-500 font-bold uppercase mb-1 tracking-wider">Apple</div>
+                    <a href="#" class="text-lg font-bold text-tech-dark leading-tight mb-2 hover:text-tech-primary">MacBook Pro 14" M3 Pro 18GB/512GB</a>
+                    
+                    <!-- Config blocks -->
+                    <div class="flex gap-2 mb-4 mt-auto pt-4">
+                        <span class="text-xs font-bold bg-gray-100 px-2 py-1 rounded border-2 border-tech-dark">18GB RAM</span>
+                        <span class="text-xs font-bold bg-gray-100 px-2 py-1 rounded border-2 border-tech-dark">512GB</span>
+                    </div>
+
+                    <div class="flex justify-between items-center mt-auto">
+                        <div>
+                            <p class="text-tech-primary font-black text-xl">49.990.000₫</p>
+                        </div>
+                        <button class="bg-tech-dark text-white w-12 h-12 rounded-xl flex items-center justify-center block-shadow-sm hover:bg-tech-primary transition-colors active:translate-y-1 active:translate-x-1 active:shadow-none border-none">
+                            <i class="fa-solid fa-cart-plus text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="bg-white rounded-2xl block-shadow-sm flex flex-col group h-full">
+                <div class="relative p-6 border-b-2 border-tech-dark flex justify-center bg-gray-50 rounded-t-2xl overflow-hidden h-56">
+                    <!-- Badge -->
+                    <span class="absolute top-4 left-4 bg-tech-warning text-tech-dark text-xs font-bold px-3 py-1 rounded-full border-2 border-tech-dark block-shadow-sm z-10">
+                        Mới ra mắt
+                    </span>
+                    <img src="https://placehold.co/300x300/ffffff/333333?text=Galaxy+S24" alt="Product" class="object-contain h-full group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="p-5 flex-1 flex flex-col">
+                    <div class="text-xs text-gray-500 font-bold uppercase mb-1 tracking-wider">Samsung</div>
+                    <a href="#" class="text-lg font-bold text-tech-dark leading-tight mb-2 hover:text-tech-primary">Samsung Galaxy S24 Ultra 5G</a>
+                    
+                    <div class="flex gap-2 mb-4 mt-auto pt-4">
+                        <div class="w-5 h-5 rounded-full bg-gray-400 border-2 border-gray-400 cursor-pointer"></div>
+                        <div class="w-5 h-5 rounded-full bg-yellow-100 border-2 border-gray-400 cursor-pointer"></div>
+                        <div class="w-5 h-5 rounded-full bg-purple-200 border-2 border-gray-400 cursor-pointer"></div>
+                    </div>
+
+                    <div class="flex justify-between items-center mt-auto">
+                        <div>
+                            <p class="text-tech-primary font-black text-xl">33.990.000₫</p>
+                        </div>
+                        <button class="bg-tech-dark text-white w-12 h-12 rounded-xl flex items-center justify-center block-shadow-sm hover:bg-tech-primary transition-colors active:translate-y-1 active:translate-x-1 active:shadow-none border-none">
+                            <i class="fa-solid fa-cart-plus text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="bg-white rounded-2xl block-shadow-sm flex flex-col group h-full">
+                <div class="relative p-6 border-b-2 border-tech-dark flex justify-center bg-gray-50 rounded-t-2xl overflow-hidden h-56">
+                    <img src="https://placehold.co/300x300/ffffff/333333?text=AirPods+Pro" alt="Product" class="object-contain h-full group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="p-5 flex-1 flex flex-col">
+                    <div class="text-xs text-gray-500 font-bold uppercase mb-1 tracking-wider">Apple</div>
+                    <a href="#" class="text-lg font-bold text-tech-dark leading-tight mb-2 hover:text-tech-primary">Tai nghe Bluetooth AirPods Pro 2</a>
+                    
+                    <div class="flex gap-2 mb-4 mt-auto pt-4">
+                         <span class="text-xs font-bold bg-gray-100 px-2 py-1 rounded border-2 border-tech-dark">Cổng Type-C</span>
+                    </div>
+
+                    <div class="flex justify-between items-center mt-auto">
+                        <div>
+                            <p class="text-tech-danger font-black text-xl">5.990.000₫</p>
+                            <p class="text-gray-400 text-sm line-through font-semibold">6.490.000₫</p>
+                        </div>
+                        <button class="bg-tech-dark text-white w-12 h-12 rounded-xl flex items-center justify-center block-shadow-sm hover:bg-tech-primary transition-colors active:translate-y-1 active:translate-x-1 active:shadow-none border-none">
+                            <i class="fa-solid fa-cart-plus text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        
+        <div class="mt-8 text-center sm:hidden">
+            <a href="#" class="inline-block bg-white text-tech-dark px-8 py-3 rounded-xl font-bold border-2 border-tech-dark block-shadow-sm w-full">
+                Xem tất cả sản phẩm
+            </a>
+        </div>
+    </section>
+
+    <!-- ==================== NEWS & BLOG SECTION ==================== -->
+    <section class="bg-tech-dark text-white py-16 mt-8 border-y-4 border-tech-primary">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-end mb-10">
+                <div>
+                    <h2 class="text-3xl font-black uppercase text-white mb-2">Góc Công Nghệ</h2>
+                    <p class="text-gray-400 font-medium">Cập nhật tin tức, thủ thuật và đánh giá mới nhất.</p>
+                </div>
+                <a href="#" class="text-tech-primary font-bold hover:text-white transition-colors hidden sm:block">Đọc tất cả bài viết <i class="fa-solid fa-arrow-right ml-1"></i></a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Article Card 1 -->
+                <article class="bg-white rounded-2xl block-shadow overflow-hidden flex flex-col group border-none">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://placehold.co/600x400/3b82f6/ffffff?text=AI+in+2026" alt="News" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-4 left-4 bg-tech-accent text-white text-xs font-bold px-3 py-1.5 rounded-md border-2 border-tech-dark block-shadow-sm uppercase">
+                            Tin tức
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-center text-xs text-gray-500 font-semibold mb-3">
+                            <span><i class="fa-regular fa-calendar mr-1"></i> 05/07/2026</span>
+                            <span class="mx-2">•</span>
+                            <span>Bởi Admin Hưng</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-tech-dark mb-3 leading-snug group-hover:text-tech-primary transition-colors">
+                            <a href="#">Sự kiện WWDC 2026: Apple chính thức giới thiệu chip M4 và iOS 20</a>
+                        </h3>
+                        <p class="text-gray-600 text-sm mb-6 flex-1">
+                            Tổng hợp những điểm nổi bật nhất trong sự kiện ra mắt sản phẩm mới của Apple đêm qua...
+                        </p>
+                        <a href="#" class="text-tech-dark font-black uppercase text-sm border-b-2 border-tech-dark inline-block self-start hover:text-tech-primary hover:border-tech-primary transition-colors">
+                            Đọc tiếp <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Article Card 2 -->
+                <article class="bg-white rounded-2xl block-shadow overflow-hidden flex flex-col group border-none">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://placehold.co/600x400/10b981/ffffff?text=Review+S24" alt="News" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-4 left-4 bg-tech-success text-white text-xs font-bold px-3 py-1.5 rounded-md border-2 border-tech-dark block-shadow-sm uppercase">
+                            Đánh giá
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-center text-xs text-gray-500 font-semibold mb-3">
+                            <span><i class="fa-regular fa-calendar mr-1"></i> 02/07/2026</span>
+                            <span class="mx-2">•</span>
+                            <span>Bởi Tech Reviewer</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-tech-dark mb-3 leading-snug group-hover:text-tech-primary transition-colors">
+                            <a href="#">Đánh giá chi tiết Galaxy S24 Ultra sau 3 tháng sử dụng: Có đáng tiền?</a>
+                        </h3>
+                        <p class="text-gray-600 text-sm mb-6 flex-1">
+                            Camera AI thực sự hữu dụng hay chỉ là mánh lới quảng cáo? Cùng phân tích ưu nhược điểm...
+                        </p>
+                        <a href="#" class="text-tech-dark font-black uppercase text-sm border-b-2 border-tech-dark inline-block self-start hover:text-tech-primary hover:border-tech-primary transition-colors">
+                            Đọc tiếp <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Article Card 3 -->
+                <article class="bg-white rounded-2xl block-shadow overflow-hidden flex flex-col group border-none">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://placehold.co/600x400/f59e0b/ffffff?text=Tips+Macbook" alt="News" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-4 left-4 bg-tech-warning text-tech-dark text-xs font-bold px-3 py-1.5 rounded-md border-2 border-tech-dark block-shadow-sm uppercase">
+                            Thủ thuật
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-center text-xs text-gray-500 font-semibold mb-3">
+                            <span><i class="fa-regular fa-calendar mr-1"></i> 28/06/2026</span>
+                            <span class="mx-2">•</span>
+                            <span>Bởi Support Team</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-tech-dark mb-3 leading-snug group-hover:text-tech-primary transition-colors">
+                            <a href="#">5 mẹo tối ưu hóa thời lượng pin cho Laptop Windows và MacBook</a>
+                        </h3>
+                        <p class="text-gray-600 text-sm mb-6 flex-1">
+                            Pin tụt quá nhanh? Hãy thử ngay các thiết lập đơn giản sau đây để kéo dài thời gian sử dụng thiết bị...
+                        </p>
+                        <a href="#" class="text-tech-dark font-black uppercase text-sm border-b-2 border-tech-dark inline-block self-start hover:text-tech-primary hover:border-tech-primary transition-colors">
+                            Đọc tiếp <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-white border-t-2 border-tech-dark pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                
+                <!-- Brand -->
+                <div>
+                    <a href="#" class="flex items-center gap-2 mb-6">
+                        <div class="w-10 h-10 bg-tech-primary block-shadow-sm flex items-center justify-center rounded-lg text-white">
+                            <i class="fa-solid fa-bolt text-xl"></i>
+                        </div>
+                        <span class="font-black text-2xl tracking-tight uppercase text-tech-dark">Tech<span class="text-tech-primary">Store</span></span>
+                    </a>
+                    <p class="text-gray-600 font-medium mb-6">
+                        Hệ thống bán lẻ thiết bị điện tử, điện thoại, máy tính chính hãng giá tốt nhất thị trường.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full border-2 border-tech-dark flex items-center justify-center text-tech-dark hover:bg-tech-primary hover:text-white hover:border-tech-primary transition-colors block-shadow-sm"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full border-2 border-tech-dark flex items-center justify-center text-tech-dark hover:bg-tech-accent hover:text-white hover:border-tech-accent transition-colors block-shadow-sm"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full border-2 border-tech-dark flex items-center justify-center text-tech-dark hover:bg-tech-danger hover:text-white hover:border-tech-danger transition-colors block-shadow-sm"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- Links -->
+                <div>
+                    <h4 class="font-black text-lg text-tech-dark uppercase mb-6 border-l-4 border-tech-primary pl-3">Chính sách</h4>
+                    <ul class="space-y-3 font-semibold text-gray-600">
+                        <li><a href="#" class="hover:text-tech-primary transition-colors">Chính sách bảo hành</a></li>
+                        <li><a href="#" class="hover:text-tech-primary transition-colors">Chính sách đổi trả</a></li>
+                        <li><a href="#" class="hover:text-tech-primary transition-colors">Chính sách vận chuyển</a></li>
+                        <li><a href="#" class="hover:text-tech-primary transition-colors">Chính sách bảo mật</a></li>
+                    </ul>
+                </div>
+
+                <!-- Links -->
+                <div>
+                    <h4 class="font-black text-lg text-tech-dark uppercase mb-6 border-l-4 border-tech-accent pl-3">Danh mục</h4>
+                    <ul class="space-y-3 font-semibold text-gray-600">
+                        <li><a href="#" class="hover:text-tech-primary transition-colors">Điện thoại di động</a></li>
+                        <li><a href="#" class="hover:text-tech-primary transition-colors">Laptop & Máy tính</a></li>
+                        <li><a href="#" class="hover:text-tech-primary transition-colors">Âm thanh & Phụ kiện</a></li>
+                        <li><a href="#" class="hover:text-tech-primary transition-colors">Đồng hồ thông minh</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="font-black text-lg text-tech-dark uppercase mb-6 border-l-4 border-tech-warning pl-3">Đăng ký nhận tin</h4>
+                    <p class="text-gray-600 font-medium mb-4">Nhận ngay mã giảm giá 10% cho đơn hàng đầu tiên của bạn.</p>
+                    <form class="flex flex-col gap-3">
+                        <input type="email" placeholder="Nhập email của bạn..." class="px-4 py-3 border-2 border-tech-dark rounded-xl focus:outline-none focus:ring-2 focus:ring-tech-primary block-shadow-sm font-medium">
+                        <button type="submit" class="bg-tech-dark text-white px-4 py-3 rounded-xl font-bold hover:bg-tech-primary transition-colors block-shadow-sm border-none active:translate-y-1 active:translate-x-1 active:shadow-none">
+                            Đăng ký
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t-2 border-gray-200 pt-8 flex flex-col md:flex-row justify-between items-center text-gray-500 font-semibold text-sm">
+                <p>&copy; 2026 TechStore. Đã đăng ký bản quyền.</p>
+                <div class="flex items-center gap-4 mt-4 md:mt-0">
+                    <i class="fa-brands fa-cc-visa text-2xl"></i>
+                    <i class="fa-brands fa-cc-mastercard text-2xl"></i>
+                    <i class="fa-brands fa-cc-paypal text-2xl"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore - Admin Workspace</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        tech: {
+                            dark: '#0f172a', // Slate 900
+                            primary: '#3b82f6', // Blue 500
+                            accent: '#8b5cf6', // Violet 500
+                            success: '#10b981', // Emerald 500
+                            warning: '#f59e0b', // Amber 500
+                            danger: '#ef4444', // Red 500
+                            bg: '#f8fafc' // Slate 50
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; border-left: 2px solid #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border: 2px solid #0f172a; border-radius: 0px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Neo-Brutalism Shadows for Admin */
+        .block-shadow {
+            box-shadow: 4px 4px 0px 0px #0f172a;
+            transition: all 0.2s ease-in-out;
+            border: 2px solid #0f172a;
+        }
+        .block-shadow:hover:not(:disabled) {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px 0px #0f172a;
+        }
+        .block-shadow:active:not(:disabled) {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px 0px #0f172a;
+        }
+
+        .block-shadow-sm {
+            box-shadow: 2px 2px 0px 0px #0f172a;
+            border: 2px solid #0f172a;
+        }
+
+        /* Hide views by default */
+        .admin-view { display: none; }
+        .admin-view.active { display: block; animation: fadeIn 0.3s ease-in-out; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Modal styling */
+        .modal-overlay {
+            background-color: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(4px);
+        }
+    </style>
+</head>
+<body class="bg-tech-bg text-tech-dark font-sans antialiased overflow-hidden selection:bg-tech-primary selection:text-white flex h-screen w-full">
+
+    <!-- ==================== SIDEBAR ==================== -->
+    <aside id="sidebar" class="w-64 bg-white border-r-2 border-tech-dark flex-shrink-0 flex flex-col transition-transform duration-300 absolute md:relative z-40 h-full -translate-x-full md:translate-x-0">
+        <!-- Logo -->
+        <div class="h-16 flex items-center px-6 border-b-2 border-tech-dark bg-tech-warning">
+            <i class="fa-solid fa-bolt text-tech-dark text-2xl mr-2"></i>
+            <span class="text-2xl font-black tracking-wider uppercase">Tech<span class="text-white" style="-webkit-text-stroke: 1px #0f172a;">Admin</span></span>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="flex-1 overflow-y-auto py-6 px-4 space-y-2">
+            <button data-target="view-dashboard" class="nav-btn w-full flex items-center px-4 py-3 rounded-xl font-bold bg-tech-primary text-white block-shadow border-none">
+                <i class="fa-solid fa-chart-pie w-6"></i> Bảng điều khiển
+            </button>
+            
+            <p class="px-4 text-xs font-black text-gray-500 uppercase tracking-wider mt-6 mb-2">Bán hàng</p>
+            
+            <button data-target="view-products" class="nav-btn w-full flex items-center px-4 py-3 rounded-xl font-bold text-tech-dark hover:bg-gray-100 border-2 border-transparent transition-colors">
+                <i class="fa-solid fa-box w-6 text-tech-accent"></i> Sản phẩm
+            </button>
+            
+            <button data-target="view-orders" class="nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl font-bold text-tech-dark hover:bg-gray-100 border-2 border-transparent transition-colors">
+                <div class="flex items-center">
+                    <i class="fa-solid fa-cart-shopping w-6 text-tech-success"></i> Đơn hàng
+                </div>
+                <span class="bg-tech-danger text-white text-xs px-2 py-1 rounded block-shadow-sm">12</span>
+            </button>
+            
+            <button data-target="view-customers" class="nav-btn w-full flex items-center px-4 py-3 rounded-xl font-bold text-tech-dark hover:bg-gray-100 border-2 border-transparent transition-colors">
+                <i class="fa-solid fa-users w-6 text-tech-warning"></i> Khách hàng
+            </button>
+
+            <p class="px-4 text-xs font-black text-gray-500 uppercase tracking-wider mt-6 mb-2">Hệ thống</p>
+            
+            <button data-target="view-settings" class="nav-btn w-full flex items-center px-4 py-3 rounded-xl font-bold text-tech-dark hover:bg-gray-100 border-2 border-transparent transition-colors">
+                <i class="fa-solid fa-gear w-6 text-gray-600"></i> Cài đặt
+            </button>
+        </nav>
+
+        <!-- User Profile Bottom -->
+        <div class="p-4 border-t-2 border-tech-dark bg-gray-50">
+            <div class="flex items-center">
+                <div class="w-10 h-10 rounded-lg bg-tech-primary block-shadow-sm flex items-center justify-center text-white font-bold border-none">
+                    AD
+                </div>
+                <div class="ml-3">
+                    <p class="text-sm font-bold text-tech-dark">Admin Hưng</p>
+                    <button class="text-xs font-semibold text-tech-danger hover:underline">Đăng xuất</button>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Overlay for mobile sidebar -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-tech-dark/50 z-30 hidden md:hidden"></div>
+
+    <!-- ==================== MAIN CONTENT AREA ==================== -->
+    <div class="flex-1 flex flex-col h-screen overflow-hidden relative">
+        
+        <!-- Header -->
+        <header class="h-16 bg-white border-b-2 border-tech-dark flex items-center justify-between px-4 lg:px-8 z-10">
+            <div class="flex items-center gap-4">
+                <button id="mobile-menu-btn" class="md:hidden text-tech-dark p-2 hover:bg-gray-100 rounded-lg border-2 border-transparent">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+                <h1 id="page-title" class="text-xl font-black uppercase tracking-wide hidden sm:block">Bảng điều khiển</h1>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <div class="hidden md:flex items-center border-2 border-tech-dark rounded-xl px-3 py-1.5 bg-gray-50 focus-within:bg-white block-shadow-sm">
+                    <i class="fa-solid fa-magnifying-glass text-gray-500"></i>
+                    <input type="text" placeholder="Tìm kiếm nhanh..." class="bg-transparent border-none outline-none ml-2 w-48 text-sm font-medium text-tech-dark">
+                </div>
+                
+                <button class="w-10 h-10 rounded-xl border-2 border-tech-dark flex items-center justify-center bg-tech-warning hover:bg-yellow-400 block-shadow transition-all relative">
+                    <i class="fa-regular fa-bell text-lg font-bold"></i>
+                    <span class="absolute -top-2 -right-2 w-4 h-4 bg-tech-danger border-2 border-tech-dark rounded-full"></span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Scrollable Area -->
+        <main class="flex-1 overflow-x-hidden overflow-y-auto p-4 lg:p-8 bg-tech-bg">
+            
+            <!-- ================= VIEW: DASHBOARD ================= -->
+            <div id="view-dashboard" class="admin-view active space-y-8">
+                <!-- Color Block Stats -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Revenue -->
+                    <div class="bg-tech-primary rounded-xl p-6 text-white block-shadow">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <p class="text-blue-200 text-xs font-bold uppercase tracking-wider mb-1">Doanh thu</p>
+                                <h3 class="text-3xl font-black">124.5M</h3>
+                            </div>
+                            <div class="w-10 h-10 bg-white rounded-lg border-2 border-tech-dark flex items-center justify-center text-tech-primary block-shadow-sm">
+                                <i class="fa-solid fa-wallet text-lg"></i>
+                            </div>
+                        </div>
+                        <span class="bg-white text-tech-dark px-2 py-1 rounded text-xs font-bold border-2 border-tech-dark inline-flex items-center block-shadow-sm">
+                            <i class="fa-solid fa-arrow-trend-up text-tech-success mr-1"></i> +14.5%
+                        </span>
+                    </div>
+
+                    <!-- Orders -->
+                    <div class="bg-tech-accent rounded-xl p-6 text-white block-shadow">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <p class="text-purple-200 text-xs font-bold uppercase tracking-wider mb-1">Đơn hàng mới</p>
+                                <h3 class="text-3xl font-black">156</h3>
+                            </div>
+                            <div class="w-10 h-10 bg-white rounded-lg border-2 border-tech-dark flex items-center justify-center text-tech-accent block-shadow-sm">
+                                <i class="fa-solid fa-bag-shopping text-lg"></i>
+                            </div>
+                        </div>
+                        <span class="bg-white text-tech-dark px-2 py-1 rounded text-xs font-bold border-2 border-tech-dark inline-flex items-center block-shadow-sm">
+                            <i class="fa-solid fa-arrow-trend-up text-tech-success mr-1"></i> +5.2%
+                        </span>
+                    </div>
+
+                    <!-- Customers -->
+                    <div class="bg-tech-success rounded-xl p-6 text-white block-shadow">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <p class="text-emerald-200 text-xs font-bold uppercase tracking-wider mb-1">Khách hàng</p>
+                                <h3 class="text-3xl font-black">2,405</h3>
+                            </div>
+                            <div class="w-10 h-10 bg-white rounded-lg border-2 border-tech-dark flex items-center justify-center text-tech-success block-shadow-sm">
+                                <i class="fa-solid fa-users text-lg"></i>
+                            </div>
+                        </div>
+                        <span class="bg-white text-tech-dark px-2 py-1 rounded text-xs font-bold border-2 border-tech-dark inline-flex items-center block-shadow-sm">
+                            <i class="fa-solid fa-arrow-trend-down text-tech-danger mr-1"></i> -1.2%
+                        </span>
+                    </div>
+
+                    <!-- Alerts -->
+                    <div class="bg-tech-danger rounded-xl p-6 text-white block-shadow">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <p class="text-red-200 text-xs font-bold uppercase tracking-wider mb-1">Cảnh báo kho</p>
+                                <h3 class="text-3xl font-black">8</h3>
+                            </div>
+                            <div class="w-10 h-10 bg-white rounded-lg border-2 border-tech-dark flex items-center justify-center text-tech-danger block-shadow-sm">
+                                <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+                            </div>
+                        </div>
+                        <button class="bg-tech-dark text-white px-3 py-1 rounded text-xs font-bold border-2 border-tech-dark inline-flex items-center block-shadow-sm hover:bg-gray-800 transition-colors">
+                            Xem ngay <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Chart -->
+                    <div class="bg-white rounded-xl border-2 border-tech-dark p-6 block-shadow lg:col-span-2">
+                        <div class="flex justify-between items-center mb-6 border-b-2 border-tech-dark pb-4">
+                            <h2 class="text-xl font-black uppercase text-tech-dark">Biểu đồ doanh thu</h2>
+                            <select class="border-2 border-tech-dark rounded-lg px-3 py-1.5 font-bold bg-tech-warning block-shadow-sm outline-none cursor-pointer">
+                                <option>7 ngày qua</option>
+                                <option>Tháng này</option>
+                            </select>
+                        </div>
+                        <div class="relative h-72 w-full">
+                            <canvas id="revenueChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Top Products -->
+                    <div class="bg-white rounded-xl border-2 border-tech-dark p-6 block-shadow flex flex-col h-full">
+                        <h2 class="text-xl font-black uppercase text-tech-dark mb-6 border-b-2 border-tech-dark pb-4">Top Bán Chạy</h2>
+                        <div class="flex-1 space-y-4 overflow-y-auto">
+                            <!-- Item 1 -->
+                            <div class="flex items-center gap-4 bg-gray-50 border-2 border-tech-dark p-3 rounded-xl block-shadow-sm">
+                                <img src="https://placehold.co/100/ffffff/333333?text=IP15" class="w-12 h-12 object-cover border-2 border-tech-dark rounded-lg" alt="Product">
+                                <div class="flex-1">
+                                    <h4 class="font-bold text-sm leading-tight line-clamp-1">iPhone 15 Pro Max</h4>
+                                    <p class="text-xs font-semibold text-tech-primary">Đã bán: 45</p>
+                                </div>
+                            </div>
+                            <!-- Item 2 -->
+                            <div class="flex items-center gap-4 bg-gray-50 border-2 border-tech-dark p-3 rounded-xl block-shadow-sm">
+                                <img src="https://placehold.co/100/ffffff/333333?text=MAC" class="w-12 h-12 object-cover border-2 border-tech-dark rounded-lg" alt="Product">
+                                <div class="flex-1">
+                                    <h4 class="font-bold text-sm leading-tight line-clamp-1">MacBook Pro 14 M3</h4>
+                                    <p class="text-xs font-semibold text-tech-primary">Đã bán: 28</p>
+                                </div>
+                            </div>
+                            <!-- Item 3 -->
+                            <div class="flex items-center gap-4 bg-gray-50 border-2 border-tech-dark p-3 rounded-xl block-shadow-sm">
+                                <img src="https://placehold.co/100/ffffff/333333?text=PODS" class="w-12 h-12 object-cover border-2 border-tech-dark rounded-lg" alt="Product">
+                                <div class="flex-1">
+                                    <h4 class="font-bold text-sm leading-tight line-clamp-1">AirPods Pro 2 Type-C</h4>
+                                    <p class="text-xs font-semibold text-tech-primary">Đã bán: 112</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= VIEW: PRODUCTS ================= -->
+            <div id="view-products" class="admin-view h-full flex flex-col">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <div class="flex border-2 border-tech-dark rounded-xl overflow-hidden block-shadow-sm bg-white">
+                        <input type="text" placeholder="Tìm tên, mã sản phẩm..." class="px-4 py-2 font-medium outline-none w-64">
+                        <button class="bg-tech-warning px-4 border-l-2 border-tech-dark font-bold hover:bg-yellow-400 transition-colors">Tìm</button>
+                    </div>
+                    <button onclick="openModal('addProductModal')" class="bg-tech-success text-white px-5 py-2.5 rounded-xl font-bold block-shadow flex items-center border-none hover:bg-emerald-400">
+                        <i class="fa-solid fa-plus mr-2"></i> Thêm sản phẩm
+                    </button>
+                </div>
+
+                <div class="bg-white border-2 border-tech-dark rounded-xl block-shadow overflow-hidden flex-1 flex flex-col">
+                    <div class="overflow-x-auto flex-1">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-tech-dark text-white border-b-2 border-tech-dark">
+                                    <th class="p-4 font-black uppercase text-sm">Hình ảnh</th>
+                                    <th class="p-4 font-black uppercase text-sm">Tên Sản phẩm</th>
+                                    <th class="p-4 font-black uppercase text-sm">Danh mục</th>
+                                    <th class="p-4 font-black uppercase text-sm">Giá bán</th>
+                                    <th class="p-4 font-black uppercase text-sm">Kho</th>
+                                    <th class="p-4 font-black uppercase text-sm text-center">Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y-2 divide-gray-200">
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="p-4"><img src="https://placehold.co/100/ffffff/333333?text=IP15" class="w-16 h-16 object-cover border-2 border-tech-dark rounded-lg block-shadow-sm"></td>
+                                    <td class="p-4">
+                                        <p class="font-bold text-tech-dark">iPhone 15 Pro Max 256GB</p>
+                                        <p class="text-xs font-semibold text-gray-500">Mã: SP-001</p>
+                                    </td>
+                                    <td class="p-4"><span class="bg-blue-100 text-blue-800 border-2 border-blue-800 px-2 py-1 rounded-md text-xs font-bold block-shadow-sm">Điện thoại</span></td>
+                                    <td class="p-4 font-black text-tech-primary">29.990.000₫</td>
+                                    <td class="p-4"><span class="font-bold text-tech-success">154</span></td>
+                                    <td class="p-4 text-center">
+                                        <button class="w-8 h-8 rounded-lg bg-tech-warning border-2 border-tech-dark block-shadow-sm text-tech-dark hover:bg-yellow-400 mr-2" onclick="showMessage('Tính năng sửa đang cập nhật!')"><i class="fa-solid fa-pen"></i></button>
+                                        <button class="w-8 h-8 rounded-lg bg-tech-danger border-2 border-tech-dark block-shadow-sm text-white hover:bg-red-600" onclick="showMessage('Đã xóa sản phẩm thành công!')"><i class="fa-solid fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="p-4"><img src="https://placehold.co/100/ffffff/333333?text=MAC" class="w-16 h-16 object-cover border-2 border-tech-dark rounded-lg block-shadow-sm"></td>
+                                    <td class="p-4">
+                                        <p class="font-bold text-tech-dark">MacBook Pro 14" M3 Pro</p>
+                                        <p class="text-xs font-semibold text-gray-500">Mã: SP-002</p>
+                                    </td>
+                                    <td class="p-4"><span class="bg-purple-100 text-purple-800 border-2 border-purple-800 px-2 py-1 rounded-md text-xs font-bold block-shadow-sm">Laptop</span></td>
+                                    <td class="p-4 font-black text-tech-primary">49.990.000₫</td>
+                                    <td class="p-4"><span class="font-bold text-tech-success">32</span></td>
+                                    <td class="p-4 text-center">
+                                        <button class="w-8 h-8 rounded-lg bg-tech-warning border-2 border-tech-dark block-shadow-sm text-tech-dark hover:bg-yellow-400 mr-2"><i class="fa-solid fa-pen"></i></button>
+                                        <button class="w-8 h-8 rounded-lg bg-tech-danger border-2 border-tech-dark block-shadow-sm text-white hover:bg-red-600"><i class="fa-solid fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr class="bg-red-50 hover:bg-red-100 transition-colors">
+                                    <td class="p-4"><img src="https://placehold.co/100/ffffff/333333?text=PODS" class="w-16 h-16 object-cover border-2 border-tech-dark rounded-lg block-shadow-sm"></td>
+                                    <td class="p-4">
+                                        <p class="font-bold text-tech-dark">AirPods Pro 2 Type-C</p>
+                                        <p class="text-xs font-semibold text-gray-500">Mã: SP-003</p>
+                                    </td>
+                                    <td class="p-4"><span class="bg-emerald-100 text-emerald-800 border-2 border-emerald-800 px-2 py-1 rounded-md text-xs font-bold block-shadow-sm">Phụ kiện</span></td>
+                                    <td class="p-4 font-black text-tech-primary">5.990.000₫</td>
+                                    <td class="p-4"><span class="font-bold text-tech-danger bg-red-200 px-2 py-1 rounded border-2 border-tech-danger">Hết hàng</span></td>
+                                    <td class="p-4 text-center">
+                                        <button class="w-8 h-8 rounded-lg bg-tech-warning border-2 border-tech-dark block-shadow-sm text-tech-dark hover:bg-yellow-400 mr-2"><i class="fa-solid fa-pen"></i></button>
+                                        <button class="w-8 h-8 rounded-lg bg-tech-danger border-2 border-tech-dark block-shadow-sm text-white hover:bg-red-600"><i class="fa-solid fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="p-4 border-t-2 border-tech-dark bg-gray-50 flex justify-between items-center">
+                        <span class="font-semibold text-sm">Hiển thị 1-3 của 120 sản phẩm</span>
+                        <div class="flex gap-2">
+                            <button class="px-3 py-1 border-2 border-tech-dark rounded bg-white font-bold hover:bg-gray-100 block-shadow-sm" disabled><i class="fa-solid fa-angle-left"></i></button>
+                            <button class="px-3 py-1 border-2 border-tech-dark rounded bg-tech-primary text-white font-bold block-shadow-sm">1</button>
+                            <button class="px-3 py-1 border-2 border-tech-dark rounded bg-white font-bold hover:bg-gray-100 block-shadow-sm">2</button>
+                            <button class="px-3 py-1 border-2 border-tech-dark rounded bg-white font-bold hover:bg-gray-100 block-shadow-sm"><i class="fa-solid fa-angle-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= VIEW: ORDERS ================= -->
+            <div id="view-orders" class="admin-view h-full flex flex-col">
+                <div class="flex flex-wrap gap-4 mb-6">
+                    <button class="bg-tech-dark text-white px-4 py-2 border-2 border-tech-dark rounded-xl font-bold block-shadow-sm">Tất cả</button>
+                    <button class="bg-white text-tech-dark px-4 py-2 border-2 border-tech-dark rounded-xl font-bold block-shadow-sm hover:bg-amber-100">Chờ xử lý (12)</button>
+                    <button class="bg-white text-tech-dark px-4 py-2 border-2 border-tech-dark rounded-xl font-bold block-shadow-sm hover:bg-blue-100">Đang giao</button>
+                    <button class="bg-white text-tech-dark px-4 py-2 border-2 border-tech-dark rounded-xl font-bold block-shadow-sm hover:bg-emerald-100">Hoàn thành</button>
+                </div>
+
+                <div class="bg-white border-2 border-tech-dark rounded-xl block-shadow overflow-hidden flex-1 flex flex-col">
+                    <div class="overflow-x-auto flex-1">
+                        <table class="w-full text-left border-collapse whitespace-nowrap">
+                            <thead>
+                                <tr class="bg-tech-warning border-b-2 border-tech-dark text-tech-dark">
+                                    <th class="p-4 font-black uppercase text-sm">Mã ĐH</th>
+                                    <th class="p-4 font-black uppercase text-sm">Thời gian</th>
+                                    <th class="p-4 font-black uppercase text-sm">Khách hàng</th>
+                                    <th class="p-4 font-black uppercase text-sm">Tổng tiền</th>
+                                    <th class="p-4 font-black uppercase text-sm">Trạng thái</th>
+                                    <th class="p-4 font-black uppercase text-sm text-center">In / Xem</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y-2 divide-gray-200">
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="p-4 font-bold">#ORD-9831</td>
+                                    <td class="p-4 font-semibold text-sm">05/07/2026 14:30</td>
+                                    <td class="p-4">
+                                        <p class="font-bold text-tech-dark">Nguyễn Văn A</p>
+                                        <p class="text-xs font-semibold text-gray-500">0909123456</p>
+                                    </td>
+                                    <td class="p-4 font-black">29.990.000₫</td>
+                                    <td class="p-4">
+                                        <select class="border-2 border-tech-dark rounded bg-amber-100 text-amber-900 font-bold px-2 py-1 text-sm outline-none cursor-pointer">
+                                            <option selected>Chờ xử lý</option>
+                                            <option>Đang giao</option>
+                                            <option>Hoàn thành</option>
+                                            <option>Đã hủy</option>
+                                        </select>
+                                    </td>
+                                    <td class="p-4 text-center">
+                                        <button class="w-8 h-8 rounded-lg bg-white border-2 border-tech-dark block-shadow-sm hover:bg-gray-100" onclick="showMessage('In hóa đơn')"><i class="fa-solid fa-print"></i></button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="p-4 font-bold">#ORD-9830</td>
+                                    <td class="p-4 font-semibold text-sm">05/07/2026 10:15</td>
+                                    <td class="p-4">
+                                        <p class="font-bold text-tech-dark">Trần Thị B</p>
+                                        <p class="text-xs font-semibold text-gray-500">0988765432</p>
+                                    </td>
+                                    <td class="p-4 font-black">1.850.000₫</td>
+                                    <td class="p-4">
+                                        <select class="border-2 border-tech-dark rounded bg-blue-100 text-blue-900 font-bold px-2 py-1 text-sm outline-none cursor-pointer">
+                                            <option>Chờ xử lý</option>
+                                            <option selected>Đang giao</option>
+                                            <option>Hoàn thành</option>
+                                            <option>Đã hủy</option>
+                                        </select>
+                                    </td>
+                                    <td class="p-4 text-center">
+                                        <button class="w-8 h-8 rounded-lg bg-white border-2 border-tech-dark block-shadow-sm hover:bg-gray-100"><i class="fa-solid fa-print"></i></button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="p-4 font-bold">#ORD-9829</td>
+                                    <td class="p-4 font-semibold text-sm">04/07/2026 18:00</td>
+                                    <td class="p-4">
+                                        <p class="font-bold text-tech-dark">Lê Văn C</p>
+                                        <p class="text-xs font-semibold text-gray-500">0912333444</p>
+                                    </td>
+                                    <td class="p-4 font-black">12.500.000₫</td>
+                                    <td class="p-4">
+                                        <select class="border-2 border-tech-dark rounded bg-emerald-100 text-emerald-900 font-bold px-2 py-1 text-sm outline-none cursor-pointer" disabled>
+                                            <option>Chờ xử lý</option>
+                                            <option>Đang giao</option>
+                                            <option selected>Hoàn thành</option>
+                                            <option>Đã hủy</option>
+                                        </select>
+                                    </td>
+                                    <td class="p-4 text-center">
+                                        <button class="w-8 h-8 rounded-lg bg-white border-2 border-tech-dark block-shadow-sm hover:bg-gray-100"><i class="fa-solid fa-print"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= VIEW: SETTINGS ================= -->
+            <div id="view-settings" class="admin-view max-w-4xl mx-auto">
+                <div class="bg-white border-2 border-tech-dark rounded-xl block-shadow p-6 mb-8">
+                    <h2 class="text-2xl font-black uppercase text-tech-dark border-b-2 border-tech-dark pb-4 mb-6">Thông tin cửa hàng</h2>
+                    
+                    <form class="space-y-6" onsubmit="event.preventDefault(); showMessage('Lưu cài đặt thành công!');">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block font-bold mb-2">Tên cửa hàng</label>
+                                <input type="text" value="TechStore" class="w-full px-4 py-3 border-2 border-tech-dark rounded-xl bg-gray-50 focus:bg-white focus:outline-none block-shadow-sm font-semibold">
+                            </div>
+                            <div>
+                                <label class="block font-bold mb-2">Số điện thoại Hotline</label>
+                                <input type="text" value="1900 1234" class="w-full px-4 py-3 border-2 border-tech-dark rounded-xl bg-gray-50 focus:bg-white focus:outline-none block-shadow-sm font-semibold">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block font-bold mb-2">Địa chỉ</label>
+                                <input type="text" value="123 Đường Công Nghệ, Quận 1, TP. HCM" class="w-full px-4 py-3 border-2 border-tech-dark rounded-xl bg-gray-50 focus:bg-white focus:outline-none block-shadow-sm font-semibold">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block font-bold mb-2">Thông báo nổi bật (Header Bar)</label>
+                                <textarea rows="2" class="w-full px-4 py-3 border-2 border-tech-dark rounded-xl bg-gray-50 focus:bg-white focus:outline-none block-shadow-sm font-semibold">🔥 Siêu Sale Mùa Hè 2026 - Giảm giá lên đến 50%</textarea>
+                            </div>
+                        </div>
+                        <div class="pt-4 border-t-2 border-gray-200">
+                            <button type="submit" class="bg-tech-primary text-white px-8 py-3 rounded-xl font-bold block-shadow border-none hover:bg-blue-600 text-lg">
+                                <i class="fa-solid fa-floppy-disk mr-2"></i> Lưu thay đổi
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Placeholder for Customers view to ensure navigation works -->
+            <div id="view-customers" class="admin-view">
+                <div class="bg-white border-2 border-tech-dark rounded-xl block-shadow p-12 text-center">
+                    <i class="fa-solid fa-person-digging text-6xl text-tech-warning mb-4"></i>
+                    <h2 class="text-2xl font-black uppercase text-tech-dark">Đang xây dựng</h2>
+                    <p class="font-semibold text-gray-500 mt-2">Tính năng Quản lý Khách hàng sẽ sớm ra mắt.</p>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- ==================== MODALS ==================== -->
+    
+    <!-- Add Product Modal -->
+    <div id="addProductModal" class="fixed inset-0 modal-overlay z-50 flex items-center justify-center hidden p-4">
+        <div class="bg-white w-full max-w-2xl rounded-2xl border-2 border-tech-dark block-shadow flex flex-col max-h-[90vh]">
+            <div class="p-6 border-b-2 border-tech-dark flex justify-between items-center bg-tech-accent text-white rounded-t-xl">
+                <h3 class="text-xl font-black uppercase">Thêm Sản Phẩm Mới</h3>
+                <button onclick="closeModal('addProductModal')" class="text-white hover:text-gray-300 w-8 h-8 border-2 border-white rounded flex items-center justify-center font-bold">X</button>
+            </div>
+            <div class="p-6 overflow-y-auto">
+                <form class="space-y-4">
+                    <div>
+                        <label class="block font-bold mb-2">Tên sản phẩm *</label>
+                        <input type="text" class="w-full px-4 py-2 border-2 border-tech-dark rounded-lg outline-none bg-gray-50 focus:bg-white" required>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block font-bold mb-2">Giá bán (VNĐ) *</label>
+                            <input type="number" class="w-full px-4 py-2 border-2 border-tech-dark rounded-lg outline-none bg-gray-50 focus:bg-white" required>
+                        </div>
+                        <div>
+                            <label class="block font-bold mb-2">Danh mục</label>
+                            <select class="w-full px-4 py-2 border-2 border-tech-dark rounded-lg outline-none bg-gray-50 focus:bg-white font-bold cursor-pointer">
+                                <option>Điện thoại</option>
+                                <option>Laptop</option>
+                                <option>Phụ kiện</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block font-bold mb-2">Hình ảnh URL</label>
+                        <input type="text" placeholder="https://..." class="w-full px-4 py-2 border-2 border-tech-dark rounded-lg outline-none bg-gray-50 focus:bg-white">
+                    </div>
+                </form>
+            </div>
+            <div class="p-6 border-t-2 border-tech-dark bg-gray-50 rounded-b-xl flex justify-end gap-4">
+                <button onclick="closeModal('addProductModal')" class="px-6 py-2 border-2 border-tech-dark rounded-lg font-bold bg-white hover:bg-gray-100 block-shadow-sm">Hủy</button>
+                <button onclick="closeModal('addProductModal'); showMessage('Thêm sản phẩm thành công!')" class="px-6 py-2 border-2 border-transparent rounded-lg font-bold bg-tech-primary text-white block-shadow-sm">Thêm ngay</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Generic Message Modal (Replaces alert) -->
+    <div id="messageModal" class="fixed inset-0 modal-overlay z-50 flex items-center justify-center hidden p-4">
+        <div class="bg-white max-w-sm w-full rounded-2xl border-2 border-tech-dark block-shadow text-center p-8">
+            <i class="fa-solid fa-circle-check text-5xl text-tech-success mb-4"></i>
+            <h3 id="messageText" class="text-lg font-black uppercase text-tech-dark mb-6">Thành công!</h3>
+            <button onclick="closeModal('messageModal')" class="w-full px-4 py-3 bg-tech-dark text-white font-bold rounded-xl border-none block-shadow-sm hover:bg-gray-800">Đóng</button>
+        </div>
+    </div>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <script>
+        // DOM Elements
+        const navBtns = document.querySelectorAll('.nav-btn');
+        const views = document.querySelectorAll('.admin-view');
+        const pageTitle = document.getElementById('page-title');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebar-overlay');
+
+        // Navigation Logic (SPA Routing)
+        navBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetId = btn.getAttribute('data-target');
+                
+                // Update active view
+                views.forEach(view => view.classList.remove('active'));
+                document.getElementById(targetId).classList.add('active');
+
+                // Update active button styling
+                navBtns.forEach(b => {
+                    b.classList.remove('bg-tech-primary', 'text-white', 'block-shadow', 'border-none');
+                    b.classList.add('text-tech-dark', 'hover:bg-gray-100', 'border-2', 'border-transparent');
+                });
+                btn.classList.add('bg-tech-primary', 'text-white', 'block-shadow', 'border-none');
+                btn.classList.remove('text-tech-dark', 'hover:bg-gray-100', 'border-2', 'border-transparent');
+
+                // Update Title
+                pageTitle.textContent = btn.innerText.trim();
+
+                // Close mobile menu if open
+                closeMobileMenu();
+            });
+        });
+
+        // Mobile Menu Logic
+        function openMobileMenu() {
+            sidebar.classList.remove('-translate-x-full');
+            sidebarOverlay.classList.remove('hidden');
+        }
+        function closeMobileMenu() {
+            sidebar.classList.add('-translate-x-full');
+            sidebarOverlay.classList.add('hidden');
+        }
+        
+        mobileMenuBtn.addEventListener('click', openMobileMenu);
+        sidebarOverlay.addEventListener('click', closeMobileMenu);
+
+        // Modal Logic
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.remove('hidden');
+        }
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+        function showMessage(text) {
+            document.getElementById('messageText').textContent = text;
+            openModal('messageModal');
+        }
+
+        // Initialize Chart.js
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctx = document.getElementById('revenueChart').getContext('2d');
+            
+            new Chart(ctx, {
+                type: 'bar', // Using Bar chart to fit the blocky aesthetic
+                data: {
+                    labels: ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'Chủ nhật'],
+                    datasets: [{
+                        label: 'Doanh thu (Triệu ₫)',
+                        data: [45, 59, 80, 81, 56, 120, 124.5],
+                        backgroundColor: '#0f172a', // tech-dark
+                        borderColor: '#0f172a',
+                        borderWidth: 2,
+                        borderRadius: 4,
+                        hoverBackgroundColor: '#3b82f6' // tech-primary
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#3b82f6',
+                            titleFont: { family: 'Inter', size: 14 },
+                            bodyFont: { family: 'Inter', size: 16, weight: 'bold' },
+                            padding: 12,
+                            borderColor: '#0f172a',
+                            borderWidth: 2
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: '#e2e8f0', drawBorder: false },
+                            ticks: { font: { family: 'Inter', weight: 'bold' }, color: '#0f172a' }
+                        },
+                        x: {
+                            grid: { display: false, drawBorder: false },
+                            ticks: { font: { family: 'Inter', weight: 'bold' }, color: '#0f172a' }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

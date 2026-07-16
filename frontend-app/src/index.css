@@ -1,0 +1,194 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gray-50 text-gray-800 font-sans antialiased overflow-x-hidden;
+    /* Soft gradient background */
+    background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+    min-height: 100vh;
+  }
+  
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+  /* Text selection color */
+  ::selection {
+      background-color: #f87171;
+      color: white;
+  }
+}
+
+@layer utilities {
+    /* Cart Animations */
+    .view-section { display: none; opacity: 0; }
+    .view-section.active { 
+        display: block; 
+        animation: fadeIn 0.4s ease forwards; 
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .item-removing {
+        animation: slideOutRight 0.4s ease forwards;
+        pointer-events: none;
+    }
+    @keyframes slideOutRight {
+        0% { transform: translateX(0); opacity: 1; }
+        100% { transform: translateX(100%); opacity: 0; margin-bottom: -100px; padding: 0; border: 0; height: 0; overflow: hidden; }
+    }
+
+    .pop-animation {
+        animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+    @keyframes popIn {
+        0% { transform: scale(0.9); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+
+  /* Custom Radio Buttons for Variants */
+  .variant-radio:checked + div {
+      background-color: #f87171;
+      color: white;
+      border-color: #f87171;
+  }
+  .color-radio:checked + div {
+      border-width: 2px;
+      border-color: #f87171;
+      transform: scale(1.1);
+  }
+
+  /* Modal styling */
+  .modal-overlay {
+      background-color: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(8px);
+  }
+
+  /* Form view transition (Auth) */
+  .auth-view { display: none; }
+  .auth-view.active {
+      display: block;
+      animation: slideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes slideIn {
+      from { opacity: 0; transform: translateX(20px); }
+      to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* User Profile Transitions */
+  .user-view { display: none; opacity: 0; }
+  .user-view.active { display: block; animation: fadeIn 0.4s ease forwards; }
+
+  /* Input Focus Effect */
+  .neo-input {
+      @apply border border-gray-200 rounded-xl transition-all outline-none;
+  }
+  .neo-input:focus {
+      box-shadow: 0 4px 12px rgba(248, 113, 113, 0.15);
+      border-color: #f87171;
+  }
+
+  /* Tab Content Hide/Show */
+  .tab-content { display: none; }
+  .tab-content.active { display: block; animation: fadeIn 0.3s ease; }
+
+  /* Custom Checkbox */
+  .custom-checkbox {
+      appearance: none;
+      background-color: #fff;
+      margin: 0;
+      font: inherit;
+      color: currentColor;
+      width: 1.25em;
+      height: 1.25em;
+      border: 2px solid #e2e8f0;
+      border-radius: 0.25em;
+      display: grid;
+      place-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease-in-out;
+  }
+
+  .custom-checkbox::before {
+      content: "";
+      width: 0.65em;
+      height: 0.65em;
+      transform: scale(0);
+      transition: 120ms transform ease-in-out;
+      box-shadow: inset 1em 1em white;
+      background-color: white;
+      transform-origin: center;
+      clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+  }
+
+  .custom-checkbox:checked {
+      background-color: #f87171;
+      border-color: #f87171;
+  }
+
+  .custom-checkbox:checked::before {
+      transform: scale(1);
+  }
+
+  /* Custom Radio */
+  .custom-radio {
+      appearance: none;
+      background-color: #fff;
+      margin: 0;
+      font: inherit;
+      color: currentColor;
+      width: 1.25em;
+      height: 1.25em;
+      border: 2px solid #e2e8f0;
+      border-radius: 50%;
+      display: grid;
+      place-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease-in-out;
+  }
+
+  .custom-radio::before {
+      content: "";
+      width: 0.5em;
+      height: 0.5em;
+      border-radius: 50%;
+      transform: scale(0);
+      transition: 120ms transform ease-in-out;
+      box-shadow: inset 1em 1em white;
+      background-color: white;
+  }
+
+  .custom-radio:checked {
+      background-color: #f87171;
+      border-color: #f87171;
+  }
+
+  .custom-radio:checked::before {
+      transform: scale(1);
+  }
+
+  /* Blocky Filter Tags for Price */
+  .filter-block-input:checked + div {
+      background-color: #f87171;
+      color: white;
+      border-color: #f87171;
+      box-shadow: 0 4px 10px rgba(248, 113, 113, 0.3) !important;
+  }
+
+  /* Hide scrollbar for horizontal category bar */
+  .no-scrollbar::-webkit-scrollbar {
+      display: none;
+  }
+  .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+  }
+}

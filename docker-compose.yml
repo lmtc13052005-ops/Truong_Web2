@@ -1,0 +1,127 @@
+version: '3.8'
+
+services:
+  mysql-db:
+    image: mysql:8
+    container_name: mysql-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: users
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./mysql-init:/docker-entrypoint-initdb.d
+      - mysql-data:/var/lib/mysql
+    networks:
+      - microservices-network
+
+  redis-db:
+    image: redis:6
+    container_name: redis-db
+    ports:
+      - "6379:6379"
+    networks:
+      - microservices-network
+
+  eureka-server:
+    build:
+      context: ./eureka-server
+    container_name: eureka-server
+    ports:
+      - "8761:8761"
+    networks:
+      - microservices-network
+    depends_on:
+      - mysql-db
+      - redis-db
+
+  api-gateway:
+    build:
+      context: ./api-gateway
+    container_name: api-gateway
+    ports:
+      - "8900:8900"
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql-db:3306/users?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+      - SPRING_REDIS_HOST=redis-db
+    networks:
+      - microservices-network
+    depends_on:
+      - eureka-server
+      - user-service
+      - product-catalog-service
+
+  user-service:
+    build:
+      context: ./user-service
+    container_name: user-service
+    ports:
+      - "8811:8811"
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql-db:3306/users?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+      - SPRING_REDIS_HOST=redis-db
+    networks:
+      - microservices-network
+    depends_on:
+      - eureka-server
+      - mysql-db
+      - redis-db
+
+  product-catalog-service:
+    build:
+      context: ./product-catalog-service
+    container_name: product-catalog-service
+    ports:
+      - "8810:8810"
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql-db:3306/product_catalog?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+      - SPRING_REDIS_HOST=redis-db
+    volumes:
+      - ./catalog-uploads:/app/uploads
+    networks:
+      - microservices-network
+    depends_on:
+      - eureka-server
+      - mysql-db
+
+  product-recommendation-service:
+    build:
+      context: ./product-recommendation-service
+    container_name: product-recommendation-service
+    ports:
+      - "8812:8812"
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql-db:3306/product_recommendations?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+      - SPRING_REDIS_HOST=redis-db
+    networks:
+      - microservices-network
+    depends_on:
+      - eureka-server
+      - mysql-db
+
+  order-service:
+    build:
+      context: ./order-service
+    container_name: order-service
+    ports:
+      - "8813:8813"
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql-db:3306/orders?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+      - SPRING_REDIS_HOST=redis-db
+    networks:
+      - microservices-network
+    depends_on:
+      - eureka-server
+      - mysql-db
+
+networks:
+  microservices-network:
+    driver: bridge
+
+volumes:
+  mysql-data:
